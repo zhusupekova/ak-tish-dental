@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+:root {
+  --aktish-cobalt: #2347e8;
+  --aktish-cobalt-hover: #1734c2;
+  --aktish-periwinkle: #e6ebff;
+  --aktish-mist: #edf1f6;
+  --aktish-ice: #f4f7fb;
+  --aktish-white: #ffffff;
+  --aktish-ink: #0a1020;
+  --aktish-navy: #141c2e;
+  --aktish-slate: #566174;
+  --aktish-border: #d8dfe9;
+  --aktish-sky: #bcd6fa;
+  --aktish-steel: #334d80;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: "Manrope", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--aktish-ink);
+    background-color: var(--aktish-ice);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    overflow-x: hidden;
+    background-color: var(--aktish-ice);
+    color: var(--aktish-ink);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: "Plus Jakarta Sans", "Manrope", sans-serif;
+    letter-spacing: -0.025em;
+  }
+}
+
+.font-display {
+  font-family: "Plus Jakarta Sans", "Manrope", sans-serif;
+}
+
+.font-mono-num {
+  font-family: "JetBrains Mono", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 42s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee {
+    animation: none;
+  }
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
